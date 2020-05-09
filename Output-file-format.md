@@ -1,4 +1,3 @@
-## Output files:
 One to two output files will be generated, depending on the taxonomic level of your query.
 <br>For example, if there are no subspecies in your query file, no subspecies hits file will be generated.
 <br>If none of the subspecies in your query file returns a hit, a blank subspecies hits file will be generated.
@@ -7,7 +6,7 @@ One to two output files will be generated, depending on the taxonomic level of y
 - <<b>outputprefix</b>>_subspecies.hits.tsv
   
 Output file is tab-separated with the following fields: 
-- <b>Query, taxonomic level, GenBank accession number, gene description</b>
+- Query, taxonomic level, GenBank accession number, gene description
 
 <br>Example output file <<i>OUT_species.hits.tsv</i>>:
 ```
