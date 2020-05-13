@@ -7,21 +7,9 @@ From a user-provided list of genera/species/subspecies, <b>getMito</b> extracts 
 ## 2. getTaxa
 getTaxa is a companion script to getMito to fetch genus/species/subspecies belonging to a specified list of taxonomic categories (family/order/class/phylum) using eukaryotic data from NCBI Taxonomy (reference file: [eukaryota.tsv](https://drive.google.com/file/d/1BClufjtAjbBas7Nu-4m-DsVeIGsYmFYP/view?usp=sharing). The *.txt output can then be used as input for getMito. Refer to the [wiki](https://github.com/shenjean/getMito/wiki) for more information on the reference database.
 
-## 3. Dependencies
+Dependencies
 - <b>.py</b> scripts: Python3 and the conda- and pip-installable [click](http://click.pocoo.org/5/) package
 - <b>.ipynb</b> scripts: [Jupyter notebook](https://jupyter.org/) with Python3
 - <b>getMito.sh</b>: Unix shell
 
-## 4. Quick start
-### I. getMito
- - python getMito.py -i <input_file> -o <output_prefix> -r <reference database: 12S.ref.tsv or mitofish.ref.tsv>
-    - Example 1: python getMito.py -i input.txt -o OUT -r 12S.ref.tsv
-    - Example 2: python getMito.py -i input.txt -o OUT -r mitofish.ref.tsv
- - getMito.sh <input_file> <output_prefix> <reference_database>
- - getMito.ipynb: Click "Run" on last cell in notebook, and type each of the required three inputs sequentially in the whitebox below the cell, followed by the "Enter" key.
-
-### II. getTaxa
- - python getTaxa.py -i <input_file> -o <output_prefix> 
- - getTaxa.ipynb: Click "Run" on last cell in notebook, and type each of the required two inputs sequentially in the whitebox below the cell, followed by the "Enter" key.
- 
 
