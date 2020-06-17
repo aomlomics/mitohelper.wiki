@@ -1,6 +1,10 @@
 Welcome to the getMito wiki!
 
 # getMito, getSeq & getTaxa
+
+## Dependencies
+Python3 and the conda- and pip-installable [click](http://click.pocoo.org/5/) package
+
 ## 1. getMito
 From a user-provided list of genera/species/subspecies, getMito extracts the corresponding GenBank accession numbers of their 12S rRNA sequences (reference file: <b>12S.ref.tsv</b>; available in GitHub repository), cytochrome c oxidase subunit I (reference file: [COI.ref.tsv](https://drive.google.com/file/d/1u_wlS42nv_DLTy2m-qKSqJSkuRIdK9Kq/view?usp=sharing)), or mitochondrial sequences (reference file: [mitofish.ref.tsv](https://drive.google.com/file/d/1uTKzADS2pqAxviz7vnwpgctlWoSrfLIn/view?usp=sharing)), if available. Refer to [Section 4](https://github.com/shenjean/getMito/wiki/4.-Reference-files) and its subsections for more information on these reference databases.
 
@@ -10,9 +14,6 @@ getSeq is a companion script to getMito to fetch sequences from a getMito output
 ## 3. getTaxa
 getTaxa is a companion script to getMito to fetch genus/species/subspecies belonging to a specified list of taxonomic categories (subfamily/family/order/class/phylum) using eukaryotic data from NCBI Taxonomy (reference file: [eukaryota.tsv](https://drive.google.com/file/d/1n3OtSwu6hC1DWXo6TJhZb9KL-yMma3ck/view?usp=sharing). The *.txt output can then be used as input for getMito. Refer to [Section 4.7](https://github.com/shenjean/getMito/wiki/4.7-Downloading-and-processing-NCBI-taxonomy-data) for more information on the reference database.
 
-Dependencies
-- <b>.py</b> scripts: Python3 and the conda- and pip-installable [click](http://click.pocoo.org/5/) package
-- <b>.ipynb</b> scripts: [Jupyter notebook](https://jupyter.org/) with Python3
-- <b>getMito.sh</b>: Unix shell
+
 
 
