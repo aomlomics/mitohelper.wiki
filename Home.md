@@ -1,4 +1,4 @@
-Welcome to the getMito wiki! This wiki describes the workflow used to create the reference database file(s) used in getMito. Click on each section for details.
+Welcome to the getMito wiki! This wiki describes the workflow used to create the reference database file(s) used in getMito. Click on each section in the navigation pane on the right for details.
 
 # getMito
 Download reference database file here: [mitofish.all.Jul2020.tsv](https://drive.google.com/uc?export=download&id=1C1vzqBpC7jsDfgyepbYS2vqDGBYf3rwY) (639,987 records; Jul 2020 update)
