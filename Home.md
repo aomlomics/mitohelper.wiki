@@ -1,19 +1,66 @@
 Welcome to the getMito wiki!
 
-# getMito, getSeq & getTaxa
+# getMito
+Wiki page: https://github.com/shenjean/getMito/wiki
+<br>
+Download reference database file here: [mitofish.all.Jul2020.tsv](https://drive.google.com/uc?export=download&id=1C1vzqBpC7jsDfgyepbYS2vqDGBYf3rwY) (639,987 records; Jul 2020 update)
 
-## Dependencies
-Python3 and the conda- and pip-installable [click](http://click.pocoo.org/5/) package
+```
+Usage: getMito.py [OPTIONS]
 
-## 1. getMito
-From a user-provided list of genera/species/subspecies, getMito extracts the corresponding GenBank accession numbers of their 12S rRNA sequences (reference file: <b>12S.ref.tsv</b>; available in GitHub repository), cytochrome c oxidase subunit I (reference file: [COI.ref.tsv](https://drive.google.com/file/d/1u_wlS42nv_DLTy2m-qKSqJSkuRIdK9Kq/view?usp=sharing)), or mitochondrial sequences (reference file: [mitofish.ref.tsv](https://drive.google.com/file/d/1uTKzADS2pqAxviz7vnwpgctlWoSrfLIn/view?usp=sharing)), if available. Refer to [Section 4](https://github.com/shenjean/getMito/wiki/4.-Reference-files) and its subsections for more information on these reference databases.
+From a user-provided list of fish taxonomic names, getMito extracts available mitochondrial information and
+FASTA file (optional) at various taxonomic levels. 
+The reference database is prepared from the MitoFish database and NCBI (Jul 2020 update).
 
-## 2. getSeq
-getSeq is a companion script to getMito to fetch sequences from a getMito output file or a list of accession numbers. Sequence reference files are stored as python pickle dumps and include [mitofish.pickle](https://drive.google.com/file/d/1qI5gPZydpHj5Fa_aQRbE2hoqlWnBr-JX/view?usp=sharing), [12S.pickle](https://drive.google.com/file/d/1qEp2DmXWiSWVZC4I3cxdYaJhrHont2xR/view?usp=sharing), and [COI.pickle](https://drive.google.com/file/d/1rfCJ_wnMzpvt5oLrL2mOZalZiqsTgp7f/view?usp=sharing). Refer to Section 4, specifically [Section 4.6](https://github.com/shenjean/getMito/wiki/4.6-Creating-reference-sequence-files), for more information how the sequence reference files are created.
+Options:
+  -i, --input_file TEXT           Input query file (e.g. input.txt) [required]
+  -o, --output_prefix TEXT        Output prefix (e.g. OUT)  [required]
+  -d, --database_file TEXT        Database file (e.g. mitofish.all.Jul2020.tsv) [required]
+  -l, --tax_level [1|2|3|4|5|6|7] The taxonomic level of the search (e.g. 7 for speecies search, 6 for genus search)
+  --fasta / --no-fasta            Generate FASTA file containing sequences of all matching hits (default=FALSE)
+  --help                          Show this message and exit.
 
-## 3. getTaxa
-getTaxa is a companion script to getMito to fetch genus/species/subspecies belonging to a specified list of taxonomic categories (subfamily/family/order/class/phylum) using eukaryotic data from NCBI Taxonomy (reference file: [eukaryota.tsv](https://drive.google.com/file/d/1n3OtSwu6hC1DWXo6TJhZb9KL-yMma3ck/view?usp=sharing). The *.txt output can then be used as input for getMito. Refer to [Section 4.7](https://github.com/shenjean/getMito/wiki/4.7-Downloading-and-processing-NCBI-taxonomy-data) for more information on the reference database.
+Dependencies: Python3 and the conda- and pip-installable click package
+```
 
-
-
-
+Input file example: 
+```
+Histioteuthis celetaria celetaria
+Histioteuthis corona corona
+Stomias boa boa
+Lampadena urophaos atlantica
+```
+Screen output example:
+```
+=== Searching query #1: <aa> ===
+Search string:Myctophidae       Taxonomic level:L5      Hits:2746
+=== Searching query #2: <Abraliopsis pfefferi> ===
+=== Searching query #3: <#> ===
+ERROR: Query is too short (<2 characters)! Skipping search...
+=== Searching query #4: <Ahliesaurus berryi> ===
+Search string:Notosudidae       Taxonomic level:L5      Hits:55
+```
+Output file example:
+```
+Query   Accession       Gene definition txid    Superkingdom    Phylum  Class   Order   Family  Genus   Species Sequence
+Myctophidae     AB024912        Hygophum benoiti mitochondrial gene for 16S rRNA, partial sequence      89987   Eukaryota       Chordata        Actinopter
+i       Myctophiformes  Myctophidae     Hygophum        Hygophum benoiti        TTTAGCAAGTACCCCCTGAGCAAAGAGCCCTTCAGTTCAGCACCCCGAAACTAGACGAGCTACTTCAAGACAGC
+CTGTTTAACAAACATGTAGGGCACACCCATATCTGTTGCAAAAGATTGGGAAGATCTTCAAGTAGAGGTGACAAGCCTACCGAGCCTAGTTATAGCTGGTTGTCTGAGAAATGAATATAAGTTCAGCCCCCTGATTTCCCCCATCAAGAGCACC
+AATGCCCTCAAAGATCAAACAAAAATCAAGGGAGTTAGCCAGAGGGGGTACAGCCCCTCTGGAAAAGGACACAACCTCAACGGAAGACCAAAGATCAAACCAACTAAGGAACTTTATTTTAGTGGGCCCGGAAGCAGCCACCTAAGAAGAAAGC
+GTTACAGCTCCCATATAGCTCCACCCCCTGATCTCGAACCCCTCTCTTCAATCTCCCCTCACTATCAGACCCTCCCACTAGTCCTGGGAAAGATTATGCTAAAATGAGTAATAAGAGGGTGCGCCCCTCTCCACCACACATGTATAAGTCGGAA
+CGGACCAACCGCCGATAACTAACGACCCCTGCAGAGAGTAGTGTACTGCCGCACAAATAGCAAGAAAGCCAAACACATAAAATCGTTAACCCAACACAGGTGTGTGCCCCCGGAAAGACTAAAACAAAGGGAAGGAACTCGGCAAACAAAAGCC
+TCGCCTGTTTACCAAAAACATCGCCTCTTGCAAAATTCACGAATAAGAGGTCCCGCCTGCCCAGTGACAGTGTTTAACGGCCGCGGTATTTTGACCGTGCAAAGGTAGCACAATAAATTGTCTCTTAATTGGAGAACGGTATGAATGGCATCAC
+GAGGGCTTAACTGTCTCCCCTCTAAAGTCAATGAAATTGATCTCCCCGTGCAGAAGCGGGGATACACTCGTAAGACGAGAAGACCCTATGGAGCTTTAGACATAAGCCAGCCCACGTCAAACGCCCCTAATAAAGGAAATGAACAAAATGGCCC
+CTGATGGTATGTCTTCGGTTGGGGCGACCACGGAGAAAGACAAAACCTCCACATGGACTGGGGCTACTACGCCCTAAAACACAGACCCACAGGTCAAATAAACAGTACATCTGACCATAAAAGAGCCGGCATAAGCCGATCAATGGACCAAGTT
+ACCCTAGGGATAACAGCGCAATCCTCTCAAAGAGACCATATCGACGAGGGGGTTTACGACCTCGATGTTGGATCAGGACATCCTAATGGTGCAGCCGCTATTAAGG
+Myctophidae     AB024913        Hygophum proximum mitochondrial gene for 16S rRNA, partial sequence     89988   Eukaryota       Chordata        Actinopter
+i       Myctophiformes  Myctophidae     Hygophum        Hygophum proximum       TACCTTTTGCATCATGATTTAGCAAGTACCCCTGAGCAAAGAGTACTTCAGTTCAGCGCCCCGAAACTAGACGA
+GCTACTTCAAGACAGCCTTTATTATATATACGTAGGGCACACCCGTCTCTGTTGCAAAAGAGTGGGAAGATCTTCAAGTAGGGGTGACAAGCCTACCGAGCCTAGTTTTAGCTGGTTGTCTGAGAAGTGTATATAAGTTCAGCCTCCTGATTTT
+ACCAGTCGAAAGCACCTATGCCCCCAAAGACCAAGTGAATTTCAGGAGAGTTAGTCAAGCGGGGTACAGCCCGCCTGAAAAAGGATACAACCTCTATGGAAGATTAAAGATCATACCAAATAAGGAACTTTACTTTAGTGGGCTTAAAAGCAGC
+CACCTACAAAGAAAGCGTTACAGCTCCTGTTTAATTTCACCCGCTAATACCGAACCCCGCCTCTTTAGTCCCCCACACTATCAGACCCTCCCACCCACCCTGGGAGAGATAATGCTAAAATGAGTAATAAGAGGGCGCGCCCCTCTCCAACACA
+CATGTTTATGTCGGAACGGACCCACCACCGACAATTAACGACCTCTACAGAGAGCAATGTACCACCGCACAAATAGCAAGAAAATCGAACACCTCATGCTCGTTAACCCAACACAGGTGTGTGACCCTGGAAAGACTAAAATAAAGGGAAGGAA
+CTCGGCAAACACAAGCCTCGCCTGTTTACCAAAAACATCGCCTCTTGCAATATTACGAATAAGAGGTCCCGCCTGCCCAGTGACGCTGTTTAACGGCCGCGGTATTTTGACCGTGCAAAGGTAGCGCAATAAATTGTCTCTTAATTGGAGACTA
+GTATGAATGGCACCACGAGGGCTTAACTGTCTCCCCTCTAAAGTCAATGAAATTGATCTCCCCGTGCAGAAGCGGGGATACGCTCGTAAGACGAGAAGACCCTTTGGAGCTTTAGACACAAGGGCAGCCCAGGTCAAACACCCCCAAAAGGAAC
+TGAACCCCATGAACCACTGCCAATCTGTCTTCGGTTGGGGCGACCACGGAGAAAAACAAAACCTCCACATGGAGTGGGGCCACTCGGCCCTAAAGAACAGACCCACAGGTCTAACCCGCAGAACATCTGACCACAAAGAACCGGCACAAGCCGC
+TCAATGGACCAAGTTACCCTAGGGATAACAGCGCAATCCCCTCAAAGAGACCTTATCGACGAGAGGGTTTACGACCTCGATGTTGGATCAGGACATCCTAATGGTGCAGCCGCTATTAAGGGTTCG
+```
