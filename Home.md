@@ -1,4 +1,4 @@
-Welcome to the getMito wiki!
+Welcome to the getMito wiki! This wiki describes the workflow used to create the reference database file(s) used in getMito. Click on each section for details.
 
 # getMito
 Wiki page: https://github.com/shenjean/getMito/wiki
