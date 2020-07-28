@@ -18,3 +18,21 @@ AAGGAGGATTTAGCAGTAAAAGAGAAGCAGAGTGTCTCTTTGAACCCGGCTCTAAGGCGCGTACACACCG
 CCCGTCACTCCCTCCGGTCAATTGCACAAGAAATAATTAATACAGAAGCACAGACAAGGGGGGAAAAGTC
 GTAACAAGGTAAGTGTACCGGAAGGTGCACTTGGACATTATC
 ```
+
+#### Blast
+Discontinuous megablast in the BLAST+ package works better than blastn because it can pick up divergent sequences:
+```
+blastn -task dc-megablast -query ../mitofish.12S.Jul2020.fasta -subject Zebrafish.12S.fasta -outfmt 7 -out dcmegablast.12S.out
+```
+There are still some query sequences with no hits, and these seem to be sequences with short 12S rRNA gene fragments, e.g.
+```
+LOCUS       AB514034                1217 bp    DNA     linear   VRT 01-OCT-2009
+DEFINITION  Rastrelliger kanagurta mitochondrial genes for tRNA-Thr, tRNA-Pro,
+            D-loop, tRNA-Phe, 12S rRNA, partial and complete sequence,
+            haplotype: RkaCRH1.
+```
+```
+LOCUS       AB972094                 169 bp    DNA     linear   VRT 25-JUL-2015
+DEFINITION  Aseraggodes kobensis mitochondrial gene for 12S rRNA, partial
+            sequence, specimen_voucher: BSKU:53873.
+```
