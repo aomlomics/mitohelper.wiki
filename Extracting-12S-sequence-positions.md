@@ -20,9 +20,7 @@ GTAACAAGGTAAGTGTACCGGAAGGTGCACTTGGACATTATC
 ```
 
 #### blast2seq
-After comparing blastn, blastn-short, and discontinuous megablast, it looks like blastn-short works well for our purpose because it returns a hit for every query sequence.
-<br>
-Comparisons of number of sequences with no hits:
+After comparing [blastn, blastn-short, and discontinuous megablast](https://www.ncbi.nlm.nih.gov/books/NBK279668/) results using [BLAST+ v2.10.1+](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastDocs&DOC_TYPE=Download), it looks like blastn-short works well for our purpose because it returns a hit for every query sequence. Here is how I compared the number of sequences with no hits from the blast outputs (ending with .out):
 ```
 grep -c " 0 hits found" *.out                
 ```
@@ -33,6 +31,6 @@ dcmegablast.12S.out:5290
 ```
 The blastn-short command:
 ```
-blastn -task blasts-short -query ../mitofish.12S.Jul2020.fasta -subject Zebrafish.12S.fasta -outfmt 7 -out blastnshort.12S.out
+blastn -task blasts-short -query mitofish.12S.Jul2020.fasta -subject Zebrafish.12S.fasta -outfmt 7 -out blastnshort.12S.out
 ```
 
