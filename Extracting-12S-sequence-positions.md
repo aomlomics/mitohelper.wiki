@@ -20,7 +20,7 @@ GTAACAAGGTAAGTGTACCGGAAGGTGCACTTGGACATTATC
 ```
 
 #### Blast
-Discontinuous megablast in the BLAST+ package works better than blastn because it can pick up divergent sequences:
+Discontinuous megablast in the BLAST+ package works better than blastn because it can pick up divergent sequences.
 ```
 blastn -task dc-megablast -query ../mitofish.12S.Jul2020.fasta -subject Zebrafish.12S.fasta -outfmt 7 -out dcmegablast.12S.out
 ```
@@ -35,4 +35,13 @@ DEFINITION  Rastrelliger kanagurta mitochondrial genes for tRNA-Thr, tRNA-Pro,
 LOCUS       AB972094                 169 bp    DNA     linear   VRT 25-JUL-2015
 DEFINITION  Aseraggodes kobensis mitochondrial gene for 12S rRNA, partial
             sequence, specimen_voucher: BSKU:53873.
+```
+Comparisons of number of sequences with no hits:
+```
+grep -c " 0 hits found" *.out                
+```
+```
+bl2seq.out:18967
+blastnshort.12S.out:0
+dcmegablast.12S.out:5290
 ```
