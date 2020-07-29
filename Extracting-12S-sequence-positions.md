@@ -31,6 +31,6 @@ dcmegablast.12S.out:5290
 ```
 The blastn-short command:
 ```
-blastn -task blasts-short -query mitofish.12S.Jul2020.fasta -subject Zebrafish.12S.fasta -outfmt 7 -out blastnshort.12S.out
+blastn -task blastn-short -query mitofish.12S.Jul2020.fasta -subject Zebrafish.12S.fasta -outfmt 7 -out blastnshort.12S.out
 ```
 
