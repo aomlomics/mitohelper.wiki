@@ -36,6 +36,6 @@ dcmegablast.12S.out:5290
 ```
 Below is an example of the blast2seq command using blasts-short. The command can be modified (without -task option for traditional blastn) and <i>-task dc-megablast</i> to use different blastn variations.
 ```
-blastn -task blastn-short -query mitofish.12S.Jul2020.fasta -subject Zebrafish.12S.fasta -outfmt 7 -max_target_seqs 1 -out blastnshort.12S.out
+blastn -task blastn-short -query mitofish.12S.Jul2020.fasta -subject Zebrafish.12S.fasta -outfmt 7 -out blastnshort.12S.out
 ```
 
