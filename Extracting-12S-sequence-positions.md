@@ -1,4 +1,4 @@
-#### Reference sequence ####
+#### Reference sequence 
 Here, we are trying to determine the sequence positions of the 12S rRNA gene sequences, using the 12S rRNA gene sequence of zebrafish (<i>Danio rerio</i>)as reference. This is the [reference sequence](https://www.ncbi.nlm.nih.gov/nuccore/NC_002333) , extracted from the complete genome of <i>Danio rerio</i>. The 12S rRNA gene is at positions 1020-1971 of the mitochondrial genome:
 
 ```
@@ -19,7 +19,12 @@ CCCGTCACTCCCTCCGGTCAATTGCACAAGAAATAATTAATACAGAAGCACAGACAAGGGGGGAAAAGTC
 GTAACAAGGTAAGTGTACCGGAAGGTGCACTTGGACATTATC
 ```
 
-#### blast2seq
+#### Get sequences of 12S reference database 
+```
+< mitofish.12S.Jul2020.tsv | awk -F "\t" '{OFS="#"}{print $1,$11}' | grep -v "Accession#Sequence" | sed "s/^/>/" | tr "#" "\n" >mitofish.12S.Jul2020.fasta
+```
+
+#### blast2seq all 12S rRNA gene sequences against Zebrafish reference sequence
 After comparing [blastn, blastn-short, and discontinuous megablast](https://www.ncbi.nlm.nih.gov/books/NBK279668/) results using [BLAST+ v2.10.1+](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastDocs&DOC_TYPE=Download), it looks like blastn-short works well for our purpose because it returns a hit for every query sequence. Here is how I compared the number of sequences with no hits from the blast outputs (ending with .out):
 ```
 grep -c " 0 hits found" *.out                
