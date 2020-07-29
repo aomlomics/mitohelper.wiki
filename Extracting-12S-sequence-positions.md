@@ -1,5 +1,5 @@
 #### Reference sequence 
-Here, we are trying to determine the sequence positions of the 12S rRNA gene sequences, using the 12S rRNA gene sequence of zebrafish (<i>Danio rerio</i>)as reference. This is the [reference sequence](https://www.ncbi.nlm.nih.gov/nuccore/NC_002333) , extracted from the complete genome of <i>Danio rerio</i>. The 12S rRNA gene is at positions 1020-1971 of the mitochondrial genome:
+Here, we are trying to determine the sequence positions of the 12S rRNA gene sequences, using the 12S rRNA gene sequence of zebrafish (<i>Danio rerio</I>) as reference. This is the [reference sequence](https://www.ncbi.nlm.nih.gov/nuccore/NC_002333) , extracted from the complete genome of <i>Danio rerio</i>. The 12S rRNA gene is at positions 1020-1971 of the mitochondrial genome:
 
 ```
 >NC_002333.2:1020-1971 Danio rerio mitochondrion, complete genome
