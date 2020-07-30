@@ -40,5 +40,9 @@ blastn -task blastn-short -query mitofish.12S.Jul2020.fasta -subject Zebrafish.1
 ```
 Extract alignment positions corresponding to the subject sequence (zebrafish reference sequence)
 ```
-< blastnshort.12S.out| grep -A 1 "hits found" | grep -v "#" | grep -v "\-\-" | cut -f1,9,10 >12S.positions
+grep -v "#" blastnshort.12S.out >blastnshort.12S
+# Get header line
+grep "Fields" blastnshort.12S.out | head -1 | sed "s/# Fields: //" | sed "s/, /#/g" | tr "#" "\t" >blastheader
+# Combine header and content
+cat blastheader blastnshort.12S >blastnshort.12S.tsv
 ```
