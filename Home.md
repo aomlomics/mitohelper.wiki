@@ -46,7 +46,7 @@ Screen output example:
 blastn output saved in OUT.blastn.txt
 Table of alignment positions saved in OUT.alnpositions.tsv
 Plot of alignment positions saved in OUT.alnpositions.pdf
-
+```
 blastn input/output (```-outfmt7```):
 ```
 # Query: AB938103
@@ -61,7 +61,7 @@ AB938103	NC_002333.2:1020-1971	100.000	9	0	0	49	57	476	468	0.49	18.3
 AB938103	NC_002333.2:1020-1971	100.000	9	0	0	149	157	300	308	0.49	18.3
 AB938103	NC_002333.2:1020-1971	100.000	9	0	0	64	72	332	340	0.49	18.3
 ```
-```
+
 TSV output - Reference sequence on top:
 ```
 Accession       Start   End
